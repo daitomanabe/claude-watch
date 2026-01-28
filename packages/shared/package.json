@@ -1,0 +1,13 @@
+{
+  "name": "@claude-watch/shared",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/types.ts",
+  "types": "./src/types.ts",
+  "exports": {
+    ".": {
+      "import": "./src/types.ts",
+      "types": "./src/types.ts"
+    }
+  }
+}

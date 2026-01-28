@@ -1,0 +1,48 @@
+cli:
+  backend: "claude"
+
+event_loop:
+  completion_promise: "LOOP_COMPLETE"
+  max_iterations: 50
+  prompt_file: "PROMPT.md"
+  starting_event: "work.start"
+  checkpoint_interval: 1
+
+core:
+  scratchpad: ".agent/scratchpad.md"
+  specs_dir: "./specs/"
+
+hats:
+  planner:
+    name: "Planner"
+    description: "設計とタスク分解。プロトコル定義、型定義、状態パーサー設計"
+    triggers:
+      - "work.start"
+    publishes:
+      - "backend.ready"
+      - "frontend.ready"
+
+  backend:
+    name: "Backend Builder"
+    description: "Bun + Hono サーバー実装。tmux監視、状態パーサー、WebSocketストリーミング"
+    triggers:
+      - "backend.ready"
+    publishes:
+      - "backend.done"
+
+  frontend:
+    name: "Frontend Builder"
+    description: "React PWA実装。モバイルファーストUI、セッション一覧、ライブ出力、クイックアクション"
+    triggers:
+      - "frontend.ready"
+    publishes:
+      - "frontend.done"
+
+  integrator:
+    name: "Integrator"
+    description: "結合テスト、PWA設定、Tailscale設定、iPhone実機テスト"
+    triggers:
+      - "backend.done"
+      - "frontend.done"
+    publishes:
+      - "LOOP_COMPLETE"
