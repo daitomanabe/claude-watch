@@ -2,45 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-html,
-body,
-#root {
+html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
 }
 
-/* Safe area support for iPhone */
+body {
+  position: fixed;
+  width: 100%;
+  overflow: hidden;
+}
+
+#root {
+  overflow: auto;
+}
+
 .safe-top {
   padding-top: env(safe-area-inset-top);
 }
 
 .safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: max(env(safe-area-inset-bottom), 8px);
 }
 
-/* Prevent text selection on buttons */
 button {
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Smooth scrolling */
-.overflow-y-auto {
+.overflow-y-auto, .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 4px;
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
-::-webkit-scrollbar-track {
-  background: #1e293b;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #475569;
-  border-radius: 2px;
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }

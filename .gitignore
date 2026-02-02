@@ -38,3 +38,4 @@ coverage/
 
 # Ralph Orchestrator
 .agent/
+.ralph/

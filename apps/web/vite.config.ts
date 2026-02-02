@@ -28,6 +28,14 @@ export default defineConfig({
           },
         ],
       },
+      workbox: {
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/.*\.ts\.net\/.*/,
+            handler: "NetworkFirst",
+          },
+        ],
+      },
     }),
   ],
   server: {

@@ -51,8 +51,10 @@ open http://localhost:5173
 # Build
 bun run build
 
-# Start with Tailscale Funnel
+# Start server
 cd apps/server && bun start &
+
+# Expose via Tailscale Funnel
 tailscale funnel 3001
 ```
 

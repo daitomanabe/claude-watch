@@ -24,7 +24,11 @@ export type QuickAction =
   | "scroll_up"
   | "scroll_down"
   | "scroll_end"
-  | "refresh";
+  | "refresh"
+  | "send_y"
+  | "send_n"
+  | "send_enter"
+  | "send_ctrl_c";
 
 // ============================================
 // Client → Server Messages
